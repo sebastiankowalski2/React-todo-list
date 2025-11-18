@@ -1,0 +1,117 @@
+:root {
+  --background-color: #eee;
+  --text-color: #3b414c;
+  --column-divider: linear-gradient(to bottom, #eee 0%, #ccc 50%, #eee 100%);
+  --card-bg: #fff;
+  --card-border: #e5e5df;
+  --card-shadow: rgba(0, 0, 0, 0.25);
+  --card-title-border: #ddd;
+  --remove-color: #d66;
+}
+
+.dark-theme {
+  --background-color: #1e1e1e;
+  --text-color: #ddd;
+  --column-divider: linear-gradient(to bottom, #444 0%, #666 50%, #444 100%);
+  --card-bg: #2a2a2a;
+  --card-border: #444;
+  --card-shadow: rgba(0, 0, 0, 0.5);
+  --card-title-border: #555;
+  --remove-color: #f88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background-color);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--text-color);
+}
+
+h1 {
+  font-weight: 200;
+  color: var(--text-color);
+  font-size: 20px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kanban {
+  white-space: nowrap;
+  height: 100%;
+}
+
+.list {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  white-space: normal;
+  height: 100%;
+  width: 33%;
+  padding: 0 20px;
+  overflow: auto;
+}
+
+.list:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 99%;
+  background: var(--column-divider);
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--card-bg);
+  width: 100%;
+  padding: 10px 10px 10px 15px;
+  margin: 0 0 10px 0;
+  overflow: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 var(--card-shadow);
+}
+
+.card_title {
+  font-weight: bold;
+  border-bottom: 5px solid transparent;
+}
+
+.card_title::before {
+  display: inline-block;
+  width: 1em;
+  content: '>';
+}
+
+.card_title--is-open::before {
+  content: '<';
+}
+
+.checklist_task:first-child {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: dashed 1px var(--card-title-border);
+}
+
+.checklist_task--remove::after {
+  display: inline-block;
+  color: var(--remove-color);
+  content: 'x';
+}
